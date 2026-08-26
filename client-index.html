@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đăng ký thông tin — Change Your Body & Change Your Life</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F2F1EC; --surface:#FFFFFF; --ink:#15171A; --muted:#6B6E68;
+    --accent:#FF4A23; --navy:#0C2E43; --olive:#2F6B4F; --line:#E4E2D8; --danger:#C43B2B; --r:14px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{ background:var(--bg); color:var(--ink); font-family:'Inter',sans-serif; min-height:100vh; padding:14px 10px 40px; }
+  .app{ max-width:560px; margin:0 auto; }
+  .mono{ font-family:'JetBrains Mono',monospace; }
+
+  .hero{ background:linear-gradient(135deg, var(--navy) 0%, #123B54 55%, var(--accent) 130%); color:#fff; border-radius:var(--r); padding:20px 18px; margin-bottom:12px; }
+  .hero .kicker{ font-family:'JetBrains Mono',monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:0.16em; opacity:0.75; }
+  .hero h1{ font-family:'Bebas Neue',sans-serif; font-size:32px; line-height:0.95; margin:4px 0 6px; }
+  .hero h1 span{ color:#FFD9C9; }
+  .hero p{ font-size:12.5px; opacity:0.85; margin:0; }
+
+  .card{ background:var(--surface); border-radius:var(--r); padding:14px 16px; margin-bottom:12px; box-shadow:0 1px 2px rgba(20,20,15,0.05), 0 6px 16px rgba(20,20,15,0.04); }
+  .sec-title{ font-family:'Oswald',sans-serif; font-weight:600; font-size:20px; margin:0 0 2px; }
+  .sec-desc{ font-size:12px; color:var(--muted); margin:0 0 10px; }
+
+  .field{ display:flex; flex-direction:column; gap:5px; margin:9px 0; }
+  .field label{ font-size:11px; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); font-weight:700; }
+  .field input, .field select, .field textarea{ font-size:14.5px; padding:10px 11px; border:1.5px solid var(--line); border-radius:10px; background:#FAFAF6; color:var(--ink); width:100%; font-family:'Inter',sans-serif; }
+  .field textarea{ resize:vertical; min-height:50px; }
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:8px 10px; }
+  .toggle{ display:flex; border-radius:10px; overflow:hidden; border:1.5px solid var(--line); }
+  .toggle button{ flex:1; padding:10px 4px; background:#fff; border:none; font-size:13px; font-weight:700; color:var(--ink); cursor:pointer; }
+  .toggle button.active{ background:var(--navy); color:#fff; }
+
+  .btn{ font-weight:700; font-size:13px; padding:11px 14px; border-radius:10px; border:none; cursor:pointer; }
+  .btn-accent{ background:var(--accent); color:#fff; }
+  .btn-ghost{ background:#F0EFE7; color:var(--ink); }
+  .btn-block{ width:100%; }
+  .btn:focus, input:focus, select:focus, .pill:focus{ outline:3px solid var(--accent); outline-offset:1px; }
+  .status{ font-size:11.5px; font-family:'JetBrains Mono',monospace; min-height:15px; margin-top:6px; }
+  .status.ok{ color:var(--olive); } .status.err{ color:var(--danger); }
+
+  .pill-row{ display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 10px; }
+  .pill{ padding:7px 11px; border-radius:999px; border:1.5px solid var(--line); background:#fff; font-size:12px; font-weight:700; cursor:pointer; }
+  .pill.active{ background:var(--accent); color:#fff; border-color:var(--accent); }
+
+  .habit-list label{ display:flex; align-items:center; gap:8px; font-size:13px; padding:7px 0; border-bottom:1px solid var(--line); }
+  .habit-list input{ width:16px; height:16px; accent-color:var(--accent); }
+
+  .goal-card{ border:1.5px solid var(--line); border-radius:12px; padding:11px 12px; margin:7px 0; cursor:pointer; background:#fff; }
+  .goal-card.active{ background:var(--navy); color:#fff; border-color:var(--navy); }
+  .goal-card .gname{ font-family:'Oswald',sans-serif; font-weight:600; font-size:16px; }
+  .goal-card .gdesc{ font-size:12px; margin-top:2px; color:var(--muted); }
+  .goal-card.active .gdesc{ color:#cfe0ea; }
+
+  .slider-card{ background:#FAFAF6; border:1.5px solid var(--line); border-radius:12px; padding:10px 12px; margin:9px 0; }
+  .slider-card .top{ display:flex; justify-content:space-between; align-items:baseline; margin-bottom:5px; }
+  .slider-card .lab{ font-size:11.5px; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); font-weight:700; }
+  .slider-card .val{ font-family:'JetBrains Mono',monospace; font-weight:700; font-size:15px; }
+  input[type=range]{ width:100%; accent-color:var(--accent); }
+
+  .divider{ border:none; border-top:1.5px solid var(--line); margin:14px 0; }
+  .footnote{ font-size:10.5px; color:var(--muted); line-height:1.5; margin-top:10px; }
+  .note-box{ background:#FBEED9; border:1px solid #E9CB94; border-radius:10px; padding:9px 11px; font-size:12px; margin:8px 0; color:#6b4a10; }
+  .note-box.info{ background:#E7F0EA; border-color:#B9D6C2; color:#204A31; }
+
+  .refcode-box{ text-align:center; background:var(--navy); color:#fff; border-radius:14px; padding:22px 16px; margin-bottom:12px; }
+  .refcode-box .lab{ font-family:'JetBrains Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:0.12em; opacity:0.75; }
+  .refcode-box .code{ font-family:'Bebas Neue',sans-serif; font-size:56px; letter-spacing:0.08em; margin:6px 0; color:#FFD9C9; }
+  .refcode-box .hint{ font-size:12px; opacity:0.85; }
+
+  .done-screen{ display:none; }
+  .form-screen{ display:block; }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="hero">
+    <div class="kicker">ĐĂNG KÝ THÔNG TIN KHÁCH HÀNG</div>
+    <h1>CHANGE YOUR BODY<br><span>& CHANGE YOUR LIFE</span></h1>
+    <p>Điền thông tin và mục tiêu của bạn — huấn luyện viên sẽ dùng thông tin này để xây lộ trình phù hợp cho bạn.</p>
+  </div>
+
+  <div id="formScreen" class="form-screen">
+    <div class="card">
+      <div class="sec-title">Thông tin liên hệ</div>
+      <div class="field"><label>Họ và tên *</label><input type="text" id="cName" placeholder="Nguyễn Văn A"></div>
+      <div class="field"><label>Số điện thoại</label><input type="text" id="cPhone" placeholder="09xxxxxxxx"></div>
+    </div>
+
+    <div class="card">
+      <div class="sec-title">Thông tin cơ bản</div>
+      <div class="toggle" role="group" aria-label="Giới tính">
+        <button type="button" id="btnMale" class="active">NAM</button>
+        <button type="button" id="btnFemale">NỮ</button>
+      </div>
+      <div class="grid2">
+        <div class="field"><label>Tuổi</label><input type="number" id="age" value="28" min="14" max="90"></div>
+        <div class="field"><label>Chiều cao (cm)</label><input type="number" id="height" value="170" min="120" max="230"></div>
+        <div class="field"><label>Cân nặng hiện tại (kg)</label><input type="number" id="weight" step="0.1" value="65" min="30" max="200"></div>
+        <div class="field">
+          <label>Mức vận động</label>
+          <select id="activity">
+            <option value="1.2">Ít / không tập</option>
+            <option value="1.375">Nhẹ (1–3 buổi/tuần)</option>
+            <option value="1.55" selected>Vừa (3–5 buổi/tuần)</option>
+            <option value="1.725">Nhiều (6–7 buổi/tuần)</option>
+            <option value="1.9">Rất nhiều (VĐV / lao động nặng)</option>
+          </select>
+        </div>
+      </div>
+      <div class="field"><label>Nhóm công việc</label><select id="occupation"></select></div>
+      <div class="field" id="occupationOtherWrap" style="display:none;"><label>Nghề nghiệp cụ thể của bạn</label><input type="text" id="occupationOther" placeholder="VD: Đầu bếp, Kỹ sư xây dựng, Bác sĩ..."></div>
+
+      <div class="field"><label>Thói quen hiện tại (nếu có)</label></div>
+      <div class="habit-list" id="habitList"></div>
+
+      <div class="grid2" style="margin-top:6px;">
+        <div class="field"><label>Thời lượng ngủ (giờ/đêm)</label><input type="number" id="sleepHours" step="0.5" min="0" max="14" value="7"></div>
+        <div class="field"><label>Mức độ ngủ</label>
+          <select id="sleepQuality">
+            <option value="good">Tốt</option>
+            <option value="fair" selected>Trung bình</option>
+            <option value="poor">Kém</option>
+          </select>
+        </div>
+      </div>
+      <div class="field"><label>Mức độ căng thẳng</label></div>
+      <div class="pill-row" id="stressPills"></div>
+      <div class="footnote" id="stressLevelsLegend"></div>
+
+      <div class="field"><label>Chấn thương / hạn chế vận động (nếu có)</label><textarea id="injuries" placeholder="VD: đau lưng dưới, đau gối phải..."></textarea></div>
+      <div class="field"><label>Dị ứng / kiêng khem thực phẩm (nếu có)</label><textarea id="allergies" placeholder="VD: dị ứng hải sản..."></textarea></div>
+    </div>
+
+    <div class="card">
+      <div class="sec-title">Chỉ số InBody (nếu có)</div>
+      <div class="sec-desc">Nếu bạn từng đo InBody và nhớ số liệu, bật mục này lên để huấn luyện viên có thông tin chính xác hơn. Không biết cũng không sao — có thể bỏ qua.</div>
+      <button class="btn btn-ghost btn-block" id="toggleInbodyBtn" type="button">📊 Tôi có biết chỉ số InBody của mình — bấm để nhập</button>
+      <div id="inbodyWrap" style="display:none; margin-top:12px;">
+        <div class="grid2">
+          <div class="field"><label>% Mỡ cơ thể (PBF)</label><input type="number" id="ibPBF" step="0.1" placeholder="18.5"></div>
+          <div class="field"><label>Khối cơ xương SMM (kg)</label><input type="number" id="ibSMM" step="0.1" placeholder="30.2"></div>
+          <div class="field"><label>Mỡ nội tạng (cấp độ)</label><input type="number" id="ibVisceral" step="1" placeholder="7"></div>
+          <div class="field"><label>Tổng nước cơ thể (%)</label><input type="number" id="ibWater" step="0.1" placeholder="55.0"></div>
+          <div class="field"><label>Điểm InBody</label><input type="number" id="ibScore" step="1" placeholder="80"></div>
+          <div class="field"><label>Ngày đo (nếu nhớ)</label><input type="date" id="ibDate"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="sec-title">Mục tiêu của bạn</div>
+      <div id="goalCards"></div>
+
+      <hr class="divider">
+      <div class="field"><label>Ưu tiên tập luyện</label></div>
+      <div class="pill-row" id="priorityPills"></div>
+      <div class="field"><label>Kinh nghiệm tập luyện</label></div>
+      <div class="pill-row" id="experiencePills"></div>
+      <div class="footnote" id="experienceLevelsLegend"></div>
+      <div class="field"><label>Thiết bị bạn có thể tập</label>
+        <select id="equipment">
+          <option value="gym">Phòng gym đầy đủ</option>
+          <option value="home_basic">Tại nhà — có dụng cụ cơ bản</option>
+          <option value="home_none">Tại nhà — không dụng cụ</option>
+        </select>
+      </div>
+
+      <hr class="divider">
+      <div class="slider-card">
+        <div class="top"><span class="lab">Cân nặng mục tiêu</span><span class="val mono" id="goalWeightVal">65 kg</span></div>
+        <input type="range" id="goalWeightSlider" min="35" max="150" step="0.5" value="65">
+      </div>
+      <div class="slider-card">
+        <div class="top"><span class="lab">% Mỡ mục tiêu</span><span class="val mono" id="goalBFVal">15 %</span></div>
+        <input type="range" id="goalBFSlider" min="3" max="50" step="0.5" value="15">
+      </div>
+    </div>
+
+    <button class="btn btn-accent btn-block" id="submitBtn" type="button" style="font-size:15px; padding:14px;">✅ Hoàn tất & Lấy mã khách hàng</button>
+    <div class="status" id="submitStatus"></div>
+  </div>
+
+  <div id="doneScreen" class="done-screen">
+    <div class="refcode-box">
+      <div class="lab">Mã khách hàng:</div>
+      <div class="code" id="refCodeDisplay">— </div>
+      <div class="hint">Đọc mã này cho huấn luyện viên khi được hỏi</div>
+    </div>
+    <div class="card">
+      <div class="note-box info">✅ Đã lưu thông tin của bạn. Huấn luyện viên sẽ cần đoạn mã đầy đủ bên dưới để nhập vào hệ thống — hãy bấm "Copy mã" rồi gửi qua Zalo/tin nhắn cho huấn luyện viên.</div>
+      <div class="field"><label>Mã dữ liệu đầy đủ (gửi cho HLV)</label><textarea id="fullCodeText" readonly style="min-height:100px; font-family:'JetBrains Mono',monospace; font-size:10.5px;"></textarea></div>
+      <button class="btn btn-accent btn-block" id="copyFullCodeBtn" type="button">📋 Copy mã đầy đủ</button>
+      <div class="status" id="copyStatus"></div>
+      <button class="btn btn-ghost btn-block" id="editAgainBtn" type="button" style="margin-top:10px;">✏️ Sửa lại thông tin</button>
+    </div>
+  </div>
+
+  <div class="footnote" style="text-align:center;">Change Your Body &amp; Change Your Life — thông tin của bạn chỉ lưu trên thiết bị này cho tới khi bạn gửi mã cho huấn luyện viên.</div>
+</div>
+
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const todayISO = () => new Date().toISOString().slice(0,10);
+  const STORAGE_PREFIX = 'cybcyl_intake:';
+  function getData(key, fallback){
+    try{ const raw = localStorage.getItem(STORAGE_PREFIX+key); return raw==null?fallback:JSON.parse(raw); }catch(e){ return fallback; }
+  }
+  function setData(key, value){
+    try{ localStorage.setItem(STORAGE_PREFIX+key, JSON.stringify(value)); return true; }catch(e){ return false; }
+  }
+  function encodeSyncCode(obj){ return btoa(unescape(encodeURIComponent(JSON.stringify(obj)))).replace(/=+$/,''); }
+
+  let gender = 'male';
+  const btnMale = $('btnMale'), btnFemale = $('btnFemale');
+  btnMale.addEventListener('click', ()=>{ gender='male'; btnMale.classList.add('active'); btnFemale.classList.remove('active'); });
+  btnFemale.addEventListener('click', ()=>{ gender='female'; btnFemale.classList.add('active'); btnMale.classList.remove('active'); });
+
+  const OCCUPATIONS = [
+    {value:'office', label:'Nhân viên văn phòng'}, {value:'teacher', label:'Giáo viên / thuyết trình'},
+    {value:'labor', label:'Lao động chân tay / công nhân'}, {value:'driver', label:'Tài xế / vận chuyển'},
+    {value:'sales', label:'Bán hàng / dịch vụ, di chuyển nhiều'}, {value:'freelance', label:'Làm việc tự do tại nhà'},
+    {value:'shift', label:'Làm ca / trực đêm'}, {value:'athlete', label:'Vận động viên / HLV thể thao'},
+    {value:'student', label:'Học sinh / sinh viên'}, {value:'other', label:'Khác...'},
+  ];
+  $('occupation').innerHTML = OCCUPATIONS.map(o=>`<option value="${o.value}">${o.label}</option>`).join('');
+  $('occupation').addEventListener('change', ()=>{
+    $('occupationOtherWrap').style.display = $('occupation').value==='other' ? 'block' : 'none';
+  });
+
+  const HABITS = [
+    {id:'smoke', label:'Hút thuốc lá'}, {id:'alcohol', label:'Uống rượu bia thường xuyên'},
+    {id:'sleep', label:'Thức khuya / ngủ không đủ giấc'}, {id:'sedentary', label:'Ít vận động ngoài giờ tập'},
+    {id:'irregular_eat', label:'Ăn uống thất thường'}, {id:'stress', label:'Căng thẳng / stress cao'},
+    {id:'sitting', label:'Ngồi liên tục nhiều giờ'},
+  ];
+  let habits = [];
+  $('habitList').innerHTML = HABITS.map(h=>`<label><input type="checkbox" data-h="${h.id}"> ${h.label}</label>`).join('');
+  document.querySelectorAll('#habitList input').forEach(cb=> cb.addEventListener('change', ()=>{
+    if(cb.checked){ if(!habits.includes(cb.dataset.h)) habits.push(cb.dataset.h); }
+    else { habits = habits.filter(x=>x!==cb.dataset.h); }
+  }));
+
+  const STRESS_LEVELS = [
+    {id:'low', label:'Thấp', desc:'Hiếm khi thấy áp lực; ngủ ngon, kiểm soát tốt công việc/cuộc sống; ít lo âu kéo dài.'},
+    {id:'medium', label:'Vừa', desc:'Thỉnh thoảng áp lực (deadline, gia đình...) nhưng tự cân bằng lại được sau vài ngày.'},
+    {id:'high', label:'Cao', desc:'Căng thẳng kéo dài thường xuyên, khó thư giãn, ảnh hưởng giấc ngủ/ăn uống, dễ mệt mỏi tinh thần hoặc cáu gắt.'},
+  ];
+  let stressLevel = 'medium';
+  function renderStressPills(){
+    $('stressPills').innerHTML = STRESS_LEVELS.map(s=>`<button type="button" class="pill ${stressLevel===s.id?'active':''}" data-s="${s.id}">${s.label}</button>`).join('');
+    document.querySelectorAll('#stressPills .pill').forEach(b=> b.addEventListener('click', ()=>{ stressLevel=b.dataset.s; renderStressPills(); }));
+    $('stressLevelsLegend').innerHTML = STRESS_LEVELS.map(s=>`<div><b>${s.label}:</b> ${s.desc}</div>`).join('');
+  }
+  renderStressPills();
+
+  const GOALS = [
+    {id:'cut', name:'Giảm mỡ (Cutting)', desc:'Muốn giảm mỡ, gọn người hơn.', adj:-500, ppk:2.1, fat:0.25},
+    {id:'lean_bulk', name:'Tăng cơ (Lean bulk)', desc:'Muốn tăng cơ, lên khối lượng.', adj:300, ppk:1.9, fat:0.25},
+    {id:'recomp', name:'Duy trì / Tái cấu trúc', desc:'Giữ cân, cải thiện vóc dáng.', adj:0, ppk:2.0, fat:0.28},
+    {id:'fast_loss', name:'Giảm cân nhanh', desc:'Cần giảm cân trong thời gian ngắn.', adj:-800, ppk:2.0, fat:0.25},
+    {id:'gain', name:'Tăng cân', desc:'Đang thiếu cân, muốn lên cân đều.', adj:500, ppk:1.6, fat:0.3},
+  ];
+  let goalType = 'recomp';
+  function renderGoalCards(){
+    $('goalCards').innerHTML = GOALS.map(g=>`<div class="goal-card ${goalType===g.id?'active':''}" data-id="${g.id}"><div class="gname">${g.name}</div><div class="gdesc">${g.desc}</div></div>`).join('');
+    document.querySelectorAll('.goal-card').forEach(card=> card.addEventListener('click', ()=>{ goalType=card.dataset.id; renderGoalCards(); }));
+  }
+  renderGoalCards();
+
+  const PRIORITIES = [{id:'strength',label:'Sức mạnh'},{id:'endurance',label:'Sức bền'},{id:'both',label:'Kết hợp cả hai'}];
+  let priority = 'both';
+  function renderPriorityPills(){
+    $('priorityPills').innerHTML = PRIORITIES.map(p=>`<button type="button" class="pill ${priority===p.id?'active':''}" data-p="${p.id}">${p.label}</button>`).join('');
+    document.querySelectorAll('#priorityPills .pill').forEach(b=> b.addEventListener('click', ()=>{ priority=b.dataset.p; renderPriorityPills(); }));
+  }
+  renderPriorityPills();
+
+  const EXPERIENCES = [
+    {id:'beginner', label:'Mới bắt đầu', desc:'Chưa từng tập luyện có hệ thống, hoặc dưới 6 tháng; chưa quen kỹ thuật cơ bản (squat, hinge, đẩy, kéo).'},
+    {id:'intermediate', label:'Trung bình', desc:'Tập đều đặn khoảng 6 tháng – 1 năm; nắm được kỹ thuật cơ bản, tự chỉnh tư thế đơn giản được.'},
+    {id:'advanced', label:'Nâng cao', desc:'Tập liên tục từ 2 năm trở lên; kỹ thuật tốt ở các bài phức hợp (squat, deadlift, overhead press...), tự điều chỉnh cường độ/khối lượng tốt.'},
+  ];
+  let experience = 'beginner';
+  function renderExperiencePills(){
+    $('experiencePills').innerHTML = EXPERIENCES.map(p=>`<button type="button" class="pill ${experience===p.id?'active':''}" data-e="${p.id}">${p.label}</button>`).join('');
+    document.querySelectorAll('#experiencePills .pill').forEach(b=> b.addEventListener('click', ()=>{ experience=b.dataset.e; renderExperiencePills(); }));
+    $('experienceLevelsLegend').innerHTML = EXPERIENCES.map(p=>`<div><b>${p.label}:</b> ${p.desc}</div>`).join('');
+  }
+  renderExperiencePills();
+
+  $('weight').addEventListener('input', ()=>{ if(!$('goalWeightSlider').dataset.touched) $('goalWeightSlider').value = $('weight').value; $('goalWeightVal').textContent = $('goalWeightSlider').value+' kg'; });
+  $('goalWeightSlider').addEventListener('input', ()=>{ $('goalWeightSlider').dataset.touched='1'; $('goalWeightVal').textContent = $('goalWeightSlider').value+' kg'; });
+  $('goalBFSlider').addEventListener('input', ()=>{ $('goalBFVal').textContent = $('goalBFSlider').value+' %'; });
+
+  $('toggleInbodyBtn').addEventListener('click', ()=>{
+    const show = $('inbodyWrap').style.display==='none';
+    $('inbodyWrap').style.display = show ? 'block' : 'none';
+    $('toggleInbodyBtn').textContent = show ? '📊 Ẩn phần chỉ số InBody' : '📊 Tôi có biết chỉ số InBody của mình — bấm để nhập';
+  });
+  function calcFFMI(weight, heightCm, pbf){
+    if(!weight || !heightCm || pbf==null || pbf==='') return null;
+    const h = heightCm/100, lbm = weight*(1-pbf/100), ffmi = lbm/(h*h);
+    return Math.round((ffmi + 6.1*(1.8-h))*10)/10;
+  }
+
+  function genRefCode(){
+    // Mã 4 số ngẫu nhiên; nếu trình duyệt chặn random tốt (hiếm) sẽ fallback timestamp rút gọn
+    try{
+      const n = Math.floor(1000 + Math.random()*9000);
+      return String(n);
+    }catch(e){
+      return String(Date.now()).slice(-4);
+    }
+  }
+
+  $('submitBtn').addEventListener('click', ()=>{
+    const name = $('cName').value.trim();
+    if(!name){ $('submitStatus').textContent='Vui lòng nhập họ tên.'; $('submitStatus').className='status err'; return; }
+    const weight = parseFloat($('weight').value)||65;
+    const height = parseFloat($('height').value)||170;
+    const age = parseFloat($('age').value)||28;
+    const g = GOALS.find(x=>x.id===goalType) || GOALS[2];
+
+    const profile = {
+      gender, age, height, weight, activity: parseFloat($('activity').value),
+      goalAdj: g.adj, proteinPerKg: g.ppk, fatShare: g.fat,
+      occupation: $('occupation').value, occupationOther: $('occupationOther').value.trim(), habits, phone: $('cPhone').value.trim(),
+      startDate: todayISO(), sessionsPerWeek: 4, equipment: $('equipment').value,
+      dietPref:'normal', injuries: $('injuries').value.trim(), allergies: $('allergies').value.trim(), noteLong:'',
+      sleepHours: parseFloat($('sleepHours').value)||7, sleepQuality: $('sleepQuality').value, stressLevel, dailyBudget:null,
+    };
+    const goal = {
+      type: goalType, targetWeight: parseFloat($('goalWeightSlider').value), targetBF: parseFloat($('goalBFSlider').value),
+      targetFFMI: 20, priority, experience,
+    };
+
+    let inbodyLog = [];
+    const inbodyVisible = $('inbodyWrap').style.display !== 'none';
+    const pbfVal = $('ibPBF').value.trim();
+    if(inbodyVisible && pbfVal){
+      const pbf = parseFloat(pbfVal);
+      const bmi = height ? Math.round((weight/((height/100)**2))*10)/10 : null;
+      inbodyLog.push({
+        id: Date.now(), date: $('ibDate').value || todayISO(), weight, pbf,
+        smm: parseFloat($('ibSMM').value)||null, visceral: parseFloat($('ibVisceral').value)||null,
+        water: parseFloat($('ibWater').value)||null, score: parseFloat($('ibScore').value)||null,
+        bmi, ffmi: calcFFMI(weight, height, pbf),
+      });
+    }
+
+    const fullData = {
+      profile, inbodyLog, foodLog:[],
+      movement:{ postureKyphosis:false, postureKyphosisLevel:'medium', postureLordosis:false, postureLordosisLevel:'medium',
+                 postureForwardNeck:false, postureForwardNeckLevel:'medium',
+                 mobilityAnkle:'medium', mobilityHip:'medium', mobilityShoulder:'medium', stability:'medium' },
+      goal, workoutPrefs:{ muscles:[], intensity:'medium' }, workoutLog:[], useInbodyForTdee:false,
+    };
+
+    let refCode = getData('refcode', null);
+    if(!refCode){ refCode = genRefCode(); setData('refcode', refCode); }
+    let clientId = getData('clientid', null);
+    if(!clientId){ clientId = 'c'+Date.now(); setData('clientid', clientId); }
+
+    const bundle = { syncClient:{ id: clientId, name, phone: profile.phone, note:'Tự đăng ký — mã KH: '+refCode, updatedAt: todayISO(), refCode }, data: fullData };
+    const code = encodeSyncCode(bundle);
+    setData('lastcode', code);
+    setData('lastform', {name, profile, goal});
+
+    $('refCodeDisplay').textContent = refCode;
+    $('fullCodeText').value = code;
+    $('formScreen').style.display = 'none';
+    $('doneScreen').style.display = 'block';
+    window.scrollTo(0,0);
+  });
+
+  $('copyFullCodeBtn').addEventListener('click', async ()=>{
+    const code = $('fullCodeText').value;
+    try{
+      await navigator.clipboard.writeText(code);
+      $('copyStatus').textContent = 'Đã copy — dán vào Zalo/tin nhắn gửi cho huấn luyện viên.';
+      $('copyStatus').className = 'status ok';
+    }catch(e){
+      $('fullCodeText').select();
+      $('copyStatus').textContent = 'Không tự copy được — bôi đen mã phía trên rồi copy thủ công.';
+      $('copyStatus').className = 'status err';
+    }
+  });
+  $('editAgainBtn').addEventListener('click', ()=>{
+    $('doneScreen').style.display = 'none';
+    $('formScreen').style.display = 'block';
+  });
+
+  // Khôi phục nếu đã từng điền trước đó trên máy này
+  const saved = getData('lastform', null);
+  if(saved){
+    $('cName').value = saved.name || '';
+    $('cPhone').value = saved.profile.phone || '';
+  }
+})();
+</script>
+</body>
+</html>
